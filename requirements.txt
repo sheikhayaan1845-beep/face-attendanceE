@@ -1,0 +1,27 @@
+# Face Attendance System – Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# Web framework
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+
+# Authentication & security
+pyjwt==2.8.0
+bcrypt==4.1.3
+python-multipart==0.0.9
+
+# Input validation (built into FastAPI via pydantic)
+pydantic==2.7.1
+
+# Face recognition (requires cmake + dlib – see SETUP.md)
+face-recognition==1.3.0
+opencv-python-headless==4.9.0.80
+numpy==1.26.4
+
+# Embedding encryption (optional but recommended)
+cryptography==42.0.7
+
+# Environment variables
+python-dotenv==1.0.1
+
+# CORS is built into FastAPI (starlette)
