@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FaceAttend – AI Attendance System</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ═══ PARTICLE CANVAS (background) ═══ -->
+<canvas id="particleCanvas"></canvas>
+
+<!-- ═══ NAV ═══ -->
+<nav class="nav">
+  <div class="nav-brand">
+    <span class="nav-icon">⬡</span>
+    <span class="nav-title">FaceAttend</span>
+    <span class="nav-sub">AI · ATTENDANCE · SYSTEM</span>
+  </div>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link active">Scan</a>
+    <a href="dashboard.html" class="nav-link" id="dashLink">Dashboard</a>
+    <a href="register.html" class="nav-link" id="regLink">Register</a>
+  </div>
+</nav>
+
+<!-- ═══ MAIN ═══ -->
+<main class="scan-page">
+
+  <!-- Left – camera feed -->
+  <section class="camera-section">
+    <div class="camera-frame">
+      <div class="corner tl"></div><div class="corner tr"></div>
+      <div class="corner bl"></div><div class="corner br"></div>
+
+      <video id="video" autoplay muted playsinline></video>
+      <canvas id="overlay"></canvas>
+
+      <!-- scan line animation -->
+      <div class="scan-line" id="scanLine"></div>
+
+      <!-- status badge on camera -->
+      <div class="cam-badge" id="camBadge">
+        <span class="badge-dot"></span>
+        <span id="camBadgeText">INITIALISING</span>
+      </div>
+    </div>
+
+    <!-- controls -->
+    <div class="cam-controls">
+      <button class="btn-primary" id="btnScan">
+        <span class="btn-icon">◎</span> SCAN FACE
+      </button>
+      <button class="btn-secondary" id="btnCamera">
+        ⟳ SWITCH CAM
+      </button>
+    </div>
+  </section>
+
+  <!-- Right – result panel -->
+  <section class="result-section">
+    <div class="result-card" id="resultCard">
+      <!-- Idle state -->
+      <div class="result-idle" id="resultIdle">
+        <div class="idle-icon">⬡</div>
+        <h2>Ready to Scan</h2>
+        <p>Look directly at the camera, then press <strong>SCAN FACE</strong>.</p>
+        <div class="tip-row">
+          <span>💡</span>
+          <span>Ensure good lighting for best results.</span>
+        </div>
+      </div>
+
+      <!-- Processing state -->
+      <div class="result-processing hidden" id="resultProcessing">
+        <div class="processing-ring">
+          <div class="ring-inner"></div>
+          <span class="ring-label">ANALYSING</span>
+        </div>
+        <p>Scanning biometrics…</p>
+      </div>
+
+      <!-- Success state -->
+      <div class="result-success hidden" id="resultSuccess">
+        <div class="success-icon">✓</div>
+        <h2 id="successName">–</h2>
+        <div class="info-grid">
+          <div class="info-item"><span class="info-label">ID</span><span id="successId">–</span></div>
+          <div class="info-item"><span class="info-label">TIME</span><span id="successTime">–</span></div>
+          <div class="info-item"><span class="info-label">DATE</span><span id="successDate">–</span></div>
+          <div class="info-item"><span class="info-label">MATCH</span><span id="successConf">–</span></div>
+        </div>
+        <div class="status-banner success-banner">ATTENDANCE MARKED SUCCESSFULLY</div>
+      </div>
+
+      <!-- Already marked state -->
+      <div class="result-already hidden" id="resultAlready">
+        <div class="already-icon">◉</div>
+        <h2 id="alreadyName">–</h2>
+        <div class="status-banner already-banner">ATTENDANCE ALREADY MARKED TODAY</div>
+        <p class="already-sub">You can only be marked present once per day.</p>
+      </div>
+
+      <!-- Unknown face state -->
+      <div class="result-unknown hidden" id="resultUnknown">
+        <div class="unknown-icon">?</div>
+        <h2>Unknown Face</h2>
+        <div class="status-banner unknown-banner">FACE NOT REGISTERED</div>
+        <p>Please contact your teacher to register your face.</p>
+      </div>
+
+      <!-- Error state -->
+      <div class="result-error hidden" id="resultError">
+        <div class="error-icon">✕</div>
+        <h2>Error</h2>
+        <p id="errorMsg">Something went wrong.</p>
+      </div>
+    </div>
+
+    <!-- Recent log -->
+    <div class="recent-log">
+      <h3 class="log-title">Recent Scans</h3>
+      <ul class="log-list" id="logList">
+        <li class="log-empty">No scans yet today.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<!-- ═══ AUDIO FEEDBACK ═══ -->
+<audio id="sndSuccess" preload="auto">
+  <source src="assets/success.mp3" type="audio/mpeg" />
+</audio>
+<audio id="sndError" preload="auto">
+  <source src="assets/error.mp3" type="audio/mpeg" />
+</audio>
+
+<script src="js/api.js"></script>
+<script src="js/camera.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/scan.js"></script>
+</body>
+</html>

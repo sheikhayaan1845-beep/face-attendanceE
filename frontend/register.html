@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FaceAttend – Register Face</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<canvas id="particleCanvas"></canvas>
+
+<nav class="nav">
+  <div class="nav-brand">
+    <span class="nav-icon">⬡</span>
+    <span class="nav-title">FaceAttend</span>
+    <span class="nav-sub">FACE REGISTRATION</span>
+  </div>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link">Scan</a>
+    <a href="dashboard.html" class="nav-link">Dashboard</a>
+    <a href="register.html" class="nav-link active">Register</a>
+    <button class="btn-logout" id="btnLogout">LOGOUT</button>
+  </div>
+</nav>
+
+<!-- Auth guard overlay -->
+<div class="login-overlay" id="loginOverlay">
+  <div class="login-card">
+    <div class="login-logo">⬡</div>
+    <h2>Teacher Login</h2>
+    <p class="login-sub">Required to register faces</p>
+    <div class="form-group">
+      <label>USERNAME</label>
+      <input type="text" id="loginUser" placeholder="admin" />
+    </div>
+    <div class="form-group">
+      <label>PASSWORD</label>
+      <input type="password" id="loginPass" placeholder="••••••••" />
+    </div>
+    <div class="login-error hidden" id="loginError"></div>
+    <button class="btn-primary full-width" id="btnLogin">ACCESS</button>
+  </div>
+</div>
+
+<main class="register-page hidden" id="regContent">
+
+  <div class="reg-layout">
+
+    <!-- Step panel -->
+    <aside class="reg-steps">
+      <h3>Registration Steps</h3>
+      <ol class="steps-list">
+        <li class="step active" id="step1"><span class="step-num">1</span> Select Student</li>
+        <li class="step" id="step2"><span class="step-num">2</span> Capture Frames</li>
+        <li class="step" id="step3"><span class="step-num">3</span> Confirm &amp; Save</li>
+      </ol>
+
+      <div class="reg-tip">
+        <strong>Tips for best results:</strong>
+        <ul>
+          <li>Face the camera directly</li>
+          <li>Good even lighting</li>
+          <li>Capture 5+ frames</li>
+          <li>Slight angles help accuracy</li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main registration area -->
+    <section class="reg-main">
+
+      <!-- Step 1: Student selection -->
+      <div class="reg-step-content" id="stepContent1">
+        <h2>Select Student</h2>
+        <div class="form-group">
+          <label>STUDENT ID</label>
+          <select id="studentSelect">
+            <option value="">Loading students…</option>
+          </select>
+        </div>
+        <div class="student-preview" id="studentPreview"></div>
+        <button class="btn-primary" id="btnToStep2" disabled>NEXT →</button>
+      </div>
+
+      <!-- Step 2: Capture -->
+      <div class="reg-step-content hidden" id="stepContent2">
+        <h2>Capture Face Frames</h2>
+        <div class="camera-frame small">
+          <div class="corner tl"></div><div class="corner tr"></div>
+          <div class="corner bl"></div><div class="corner br"></div>
+          <video id="regVideo" autoplay muted playsinline></video>
+          <canvas id="regOverlay"></canvas>
+        </div>
+        <div class="capture-controls">
+          <button class="btn-primary" id="btnCapture">
+            ◎ CAPTURE FRAME (<span id="captureCount">0</span>/8)
+          </button>
+          <button class="btn-secondary" id="btnClearCaptures">✕ CLEAR</button>
+        </div>
+        <div class="frames-preview" id="framesPreview"></div>
+        <div class="capture-nav">
+          <button class="btn-secondary" id="btnBackStep1">← BACK</button>
+          <button class="btn-primary" id="btnToStep3" disabled>REGISTER FACE →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Confirm -->
+      <div class="reg-step-content hidden" id="stepContent3">
+        <h2>Confirm Registration</h2>
+        <div class="confirm-card" id="confirmCard"></div>
+        <div class="confirm-status hidden" id="confirmStatus"></div>
+        <div class="capture-nav">
+          <button class="btn-secondary" id="btnBackStep2">← RECAPTURE</button>
+          <button class="btn-primary" id="btnSaveReg">SAVE FACE DATA</button>
+        </div>
+      </div>
+
+    </section>
+  </div>
+
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/camera.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/register.js"></script>
+</body>
+</html>

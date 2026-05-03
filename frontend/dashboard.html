@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FaceAttend – Teacher Dashboard</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<canvas id="particleCanvas"></canvas>
+
+<nav class="nav">
+  <div class="nav-brand">
+    <span class="nav-icon">⬡</span>
+    <span class="nav-title">FaceAttend</span>
+    <span class="nav-sub">TEACHER DASHBOARD</span>
+  </div>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link">Scan</a>
+    <a href="dashboard.html" class="nav-link active">Dashboard</a>
+    <a href="register.html" class="nav-link">Register</a>
+    <button class="btn-logout" id="btnLogout">LOGOUT</button>
+  </div>
+</nav>
+
+<!-- Login overlay (shown if not authenticated) -->
+<div class="login-overlay" id="loginOverlay">
+  <div class="login-card">
+    <div class="login-logo">⬡</div>
+    <h2>Teacher Login</h2>
+    <p class="login-sub">Secure access required</p>
+    <div class="form-group">
+      <label>USERNAME</label>
+      <input type="text" id="loginUser" placeholder="admin" autocomplete="username" />
+    </div>
+    <div class="form-group">
+      <label>PASSWORD</label>
+      <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password" />
+    </div>
+    <div class="login-error hidden" id="loginError"></div>
+    <button class="btn-primary full-width" id="btnLogin">
+      ACCESS DASHBOARD
+    </button>
+  </div>
+</div>
+
+<!-- Dashboard content (hidden until logged in) -->
+<main class="dashboard hidden" id="dashContent">
+
+  <!-- ── Stats row ── -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-num" id="statTotal">–</div>
+      <div class="stat-label">TOTAL STUDENTS</div>
+    </div>
+    <div class="stat-card present">
+      <div class="stat-num" id="statPresent">–</div>
+      <div class="stat-label">PRESENT TODAY</div>
+    </div>
+    <div class="stat-card absent">
+      <div class="stat-num" id="statAbsent">–</div>
+      <div class="stat-label">ABSENT TODAY</div>
+    </div>
+    <div class="stat-card rate">
+      <div class="stat-num" id="statRate">–</div>
+      <div class="stat-label">ATTENDANCE RATE</div>
+    </div>
+  </div>
+
+  <!-- ── Chart + Calendar row ── -->
+  <div class="charts-row">
+    <div class="panel">
+      <h3 class="panel-title">Weekly Overview</h3>
+      <canvas id="weeklyChart" height="120"></canvas>
+    </div>
+    <div class="panel">
+      <h3 class="panel-title">Today's Distribution</h3>
+      <canvas id="pieChart" height="120"></canvas>
+    </div>
+  </div>
+
+  <!-- ── Attendance table ── -->
+  <div class="panel table-panel">
+    <div class="panel-header">
+      <h3 class="panel-title">Attendance Log</h3>
+      <div class="table-controls">
+        <input type="date" id="filterDate" />
+        <button class="btn-secondary small" id="btnRefresh">↻ REFRESH</button>
+        <button class="btn-secondary small" id="btnExportCSV">↓ CSV</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="att-table">
+        <thead>
+          <tr>
+            <th>ID</th><th>NAME</th><th>CLASS</th>
+            <th>DATE</th><th>TIME</th><th>STATUS</th>
+          </tr>
+        </thead>
+        <tbody id="attTableBody">
+          <tr><td colspan="6" class="table-empty">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── Students panel ── -->
+  <div class="panel table-panel">
+    <div class="panel-header">
+      <h3 class="panel-title">Students</h3>
+      <button class="btn-primary small" id="btnAddStudent">+ ADD STUDENT</button>
+    </div>
+    <div class="table-wrap">
+      <table class="att-table">
+        <thead>
+          <tr><th>ID</th><th>NAME</th><th>CLASS</th><th>REGISTERED</th><th>FACE</th><th>STATUS</th><th>ACTIONS</th></tr>
+        </thead>
+        <tbody id="studentsTableBody">
+          <tr><td colspan="7" class="table-empty">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</main>
+
+<!-- ── Add Student Modal ── -->
+<div class="modal-overlay hidden" id="addStudentModal">
+  <div class="modal-card">
+    <h3>Add New Student</h3>
+    <div class="form-group">
+      <label>STUDENT ID (e.g. STU-001)</label>
+      <input type="text" id="newStudentId" placeholder="STU-001" />
+    </div>
+    <div class="form-group">
+      <label>FULL NAME</label>
+      <input type="text" id="newStudentName" placeholder="John Doe" />
+    </div>
+    <div class="form-group">
+      <label>CLASS</label>
+      <input type="text" id="newStudentClass" placeholder="Class 10-A" />
+    </div>
+    <div class="modal-error hidden" id="modalError"></div>
+    <div class="modal-buttons">
+      <button class="btn-secondary" id="btnCancelAdd">CANCEL</button>
+      <button class="btn-primary" id="btnConfirmAdd">ADD STUDENT</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
